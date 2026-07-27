@@ -16,6 +16,9 @@
     <meta property="og:description" content="Kami mengundang Anda untuk menjadi bagian dari hari bahagia kami.">
     <meta property="og:image" content="assets/images/og-image.jpg">
 
+    <!-- AOS CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
     <!-- Favicon -->
     <link rel="icon" href="favicon.ico" type="image/x-icon">
 
@@ -31,6 +34,11 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- LightGallery CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/css/lightgallery.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/css/lg-zoom.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/css/lg-thumbnail.min.css" />
 </head>
 <body>
 
@@ -72,7 +80,7 @@
         </header>
 
         <!-- 3. COUNTDOWN SECTION -->
-        <section id="countdown" class="section-padding">
+        <section id="countdown" class="section-padding" data-aos="fade-up">
             <div class="container">
                 <h2 class="section-title">Menghitung Hari</h2>
                 <div class="countdown-grid">
@@ -113,7 +121,7 @@
             <div class="container">
                 <h2 class="section-title">Mempelai</h2>
                 <div class="couple-grid">
-                    <article class="couple-card glass-card">
+                    <article class="couple-card glass-card" data-aos="fade-right" data-tilt>
                         <img src="assets/images/groom.jpg" alt="Foto Romeo" class="avatar">
                         <h3>Romeo Montague</h3>
                         <p class="parents">Putra dari Bapak Montague & Ibu Montague</p>
@@ -164,14 +172,14 @@
             <div class="container">
                 <h2 class="section-title">Detail Acara</h2>
                 <div class="event-grid">
-                    <article class="event-card glass-card">
+                    <article class="event-card glass-card" data-aos="zoom-in" data-tilt>
                         <i data-lucide="heart-handshake" class="event-icon"></i>
                         <h3>Akad Nikah</h3>
                         <p class="time"><i data-lucide="clock"></i> 08.00 WIB - Selesai</p>
                         <p class="date"><i data-lucide="calendar"></i> Minggu, 20 Oktober 2026</p>
                         <p class="address">Gedung Graha Utama, Jl. Mawar No. 12</p>
                     </article>
-                    <article class="event-card glass-card">
+                    <article class="event-card glass-card" data-aos="zoom-in" data-tilt>
                         <i data-lucide="party-popper" class="event-icon"></i>
                         <h3>Resepsi</h3>
                         <p class="time"><i data-lucide="clock"></i> 11.00 WIB - Selesai</p>
@@ -336,12 +344,19 @@
 
     </div>
 
-    <!-- Script Lucide Icons Initialization -->
-    <script>
-        lucide.createIcons();
-    </script>
+<!-- External Libraries CDN -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/lightgallery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/plugins/zoom/lg-zoom.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.2/plugins/thumbnail/lg-thumbnail.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+
+    <!-- Custom App Modules -->
     <script src="js/countdown.js"></script>
     <script src="js/music.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/animation.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

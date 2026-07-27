@@ -29,25 +29,26 @@ function initOpenInvitation() {
     if (!btnOpen) return;
 
     btnOpen.addEventListener('click', () => {
-        // Play Audio jika tersedia
+        // Play Audio
         if (audio) {
             audio.play().then(() => {
                 if (musicBtn) musicBtn.classList.add('playing');
-            }).catch(err => {
-                console.log('Autoplay ditolak browser:', err);
-            });
+            }).catch(err => console.log('Autoplay blocked:', err));
         }
 
-        // Tampilkan Konten Utama & Animasi Fade Out Splash
+        // Tampilkan Konten Utama & Fade Out Splash
         if (mainContent) mainContent.classList.remove('hidden');
         if (splash) splash.classList.add('fade-out');
 
-        // Kembalikan Scroll pada Body
         document.body.style.overflow = 'auto';
 
-        // Hapus elemen splash dari DOM setelah transisi selesai
+        // Pemicu Efek Confetti Selebrasi
+        triggerConfetti();
+
+        // Refresh AOS agar kalkulasi posisi elemen diperbarui setelah splash hilang
         setTimeout(() => {
             if (splash) splash.style.display = 'none';
+            if (typeof AOS !== 'undefined') AOS.refresh();
         }, 800);
     });
 }
@@ -91,14 +92,16 @@ function copyText(elementId) {
 
 // 5. Inisialisasi Semua Modul Saat DOM Siap
 document.addEventListener('DOMContentLoaded', () => {
-    // Lock scroll awal saat splash screen aktif
     document.body.style.overflow = 'hidden';
 
     initGuestName();
     initOpenInvitation();
     initMusic();
     initScrollEffects();
-
-    // Jalankan Countdown menuju tanggal target (Format: YYYY-MM-DDTHH:mm:ss)
     initCountdown('2026-10-20T08:00:00');
+
+    // Inisialisasi Modul Animasi & Galeri Baru
+    initGallery();
+    initAOS();
+    initTilt();
 });
