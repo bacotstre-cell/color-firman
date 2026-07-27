@@ -1,0 +1,44 @@
+/* ==========================================================================
+   RESPONSIVE MEDIA QUERIES (DESKTOP & TABLET ENHANCEMENTS)
+   ========================================================================== */
+
+/* Tablet & Desktop Layouts (>= 768px) */
+@media (min-width: 768px) {
+    .section-title {
+        font-size: 3rem;
+    }
+
+    .main-title {
+        font-size: 5rem;
+    }
+
+    /* Profil Mempelai: 2 Kolom */
+    .couple-grid {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .couple-card {
+        max-width: 320px;
+    }
+
+    /* Event & Gallery Grid */
+    .event-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gallery-item img {
+        height: 250px;
+    }
+
+    /* Countdown Bigger Cards */
+    .countdown-card span {
+        font-size: 2.5rem;
+    }
+}

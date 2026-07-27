@@ -1,14 +1,31 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="wedding">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Undangan Digital Premium</title>
+    <title>Undangan Pernikahan - Romeo & Juliet</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Momen Bahagia Pernikahan Romeo & Juliet. Kami mengundang Anda untuk hadir dan memberikan doa restu.">
+    <meta name="author" content="L Firman Nawa">
+
+    <!-- Open Graph / WhatsApp / Facebook Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://undangan.web.id/">
+    <meta property="og:title" content="The Wedding of Romeo & Juliet">
+    <meta property="og:description" content="Kami mengundang Anda untuk menjadi bagian dari hari bahagia kami.">
+    <meta property="og:image" content="assets/images/og-image.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
     <!-- CSS Files -->
     <link rel="stylesheet" href="css/style.css">
@@ -17,14 +34,312 @@
 </head>
 <body>
 
-    <main id="app">
-        <!-- Content will be built step-by-step -->
-        <h1 style="text-align: center; margin-top: 20%; font-family: 'Cormorant Garamond', serif;">
-            Undangan Digital Premium
-        </h1>
-    </main>
+    <!-- 1. SPLASH SCREEN / COVER PEMBUKA -->
+    <div id="splash" class="splash-screen">
+        <div class="glass-card splash-content">
+            <div class="logo-wrapper">
+                <span class="brand-logo">R & J</span>
+            </div>
+            <h1 class="splash-title">The Wedding Of</h1>
+            <h2 class="couple-names">Romeo & Juliet</h2>
+            <div class="guest-box">
+                <p>Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+                <h3 id="guest-name" class="guest-name">Nama Tamu Undangan</h3>
+            </div>
+            <button id="btn-open" class="btn-primary" aria-label="Buka Undangan">
+                <i data-lucide="mail-open"></i> Buka Undangan
+            </button>
+        </div>
+    </div>
 
-    <!-- JS Files -->
+    <!-- AUDIO PLAYER HIDDEN -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="assets/music/backsound.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <div id="main-content" class="main-content hidden">
+
+        <!-- 2. HERO SECTION -->
+        <header id="hero" class="hero-section">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="sub-title">Save The Date</span>
+                <h1 class="main-title">Romeo & Juliet</h1>
+                <p class="event-date">Minggu, 20 Oktober 2026</p>
+                <a href="#rsvp" class="btn-secondary">Konfirmasi Kehadiran</a>
+            </div>
+        </header>
+
+        <!-- 3. COUNTDOWN SECTION -->
+        <section id="countdown" class="section-padding">
+            <div class="container">
+                <h2 class="section-title">Menghitung Hari</h2>
+                <div class="countdown-grid">
+                    <div class="countdown-card glass-card">
+                        <span id="days">00</span>
+                        <small>Hari</small>
+                    </div>
+                    <div class="countdown-card glass-card">
+                        <span id="hours">00</span>
+                        <small>Jam</small>
+                    </div>
+                    <div class="countdown-card glass-card">
+                        <span id="minutes">00</span>
+                        <small>Menit</small>
+                    </div>
+                    <div class="countdown-card glass-card">
+                        <span id="seconds">00</span>
+                        <small>Detik</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. QUOTE SECTION -->
+        <section id="quote" class="section-padding bg-light">
+            <div class="container">
+                <blockquote class="quote-card">
+                    <p class="quote-text">
+                        "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu istri-istri dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang."
+                    </p>
+                    <cite class="quote-source">Ar-Rum: 21</cite>
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- 5. PROFIL MEMPELAI SECTION -->
+        <section id="couple" class="section-padding">
+            <div class="container">
+                <h2 class="section-title">Mempelai</h2>
+                <div class="couple-grid">
+                    <article class="couple-card glass-card">
+                        <img src="assets/images/groom.jpg" alt="Foto Romeo" class="avatar">
+                        <h3>Romeo Montague</h3>
+                        <p class="parents">Putra dari Bapak Montague & Ibu Montague</p>
+                        <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link" aria-label="Instagram Groom">
+                            <i data-lucide="instagram"></i> @romeo
+                        </a>
+                    </article>
+                    <div class="ampersand">&</div>
+                    <article class="couple-card glass-card">
+                        <img src="assets/images/bride.jpg" alt="Foto Juliet" class="avatar">
+                        <h3>Juliet Capulet</h3>
+                        <p class="parents">Putri dari Bapak Capulet & Ibu Capulet</p>
+                        <a href="https://instagram.com" target="_blank" rel="noopener" class="social-link" aria-label="Instagram Bride">
+                            <i data-lucide="instagram"></i> @juliet
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. LOVE STORY SECTION -->
+        <section id="story" class="section-padding bg-light">
+            <div class="container">
+                <h2 class="section-title">Kisah Kita</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass-card">
+                            <span class="year">2023</span>
+                            <h3>Pertama Bertemu</h3>
+                            <p>Pertemuan pertama kami dalam sebuah kegiatan seminar di kampus.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content glass-card">
+                            <span class="year">2025</span>
+                            <h3>Lamaran</h3>
+                            <p>Momen sakral saat kami memutuskan untuk melangkah ke jenjang yang lebih serius.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. DETAIL ACARA SECTION -->
+        <section id="event" class="section-padding">
+            <div class="container">
+                <h2 class="section-title">Detail Acara</h2>
+                <div class="event-grid">
+                    <article class="event-card glass-card">
+                        <i data-lucide="heart-handshake" class="event-icon"></i>
+                        <h3>Akad Nikah</h3>
+                        <p class="time"><i data-lucide="clock"></i> 08.00 WIB - Selesai</p>
+                        <p class="date"><i data-lucide="calendar"></i> Minggu, 20 Oktober 2026</p>
+                        <p class="address">Gedung Graha Utama, Jl. Mawar No. 12</p>
+                    </article>
+                    <article class="event-card glass-card">
+                        <i data-lucide="party-popper" class="event-icon"></i>
+                        <h3>Resepsi</h3>
+                        <p class="time"><i data-lucide="clock"></i> 11.00 WIB - Selesai</p>
+                        <p class="date"><i data-lucide="calendar"></i> Minggu, 20 Oktober 2026</p>
+                        <p class="address">Gedung Graha Utama, Jl. Mawar No. 12</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. MAPS SECTION -->
+        <section id="maps" class="section-padding bg-light">
+            <div class="container text-center">
+                <h2 class="section-title">Lokasi Acara</h2>
+                <div class="map-wrapper glass-card">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126748.56347862248!2d107.57311687022302!3d-6.903444341682882!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e6398252477f%3A0x146a9f38136397d0!2sBandung%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1700000000000!5m2!1sen!2sid" 
+                        width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn-primary margin-top">
+                    <i data-lucide="map-pin"></i> Buka Google Maps
+                </a>
+            </div>
+        </section>
+
+        <!-- 9. GALLERY SECTION -->
+        <section id="gallery" class="section-padding">
+            <div class="container">
+                <h2 class="section-title">Galeri Momen</h2>
+                <div class="gallery-grid">
+                    <a href="assets/gallery/1.jpg" class="gallery-item">
+                        <img src="assets/gallery/1.jpg" alt="Foto Galeri 1" loading="lazy">
+                    </a>
+                    <a href="assets/gallery/2.jpg" class="gallery-item">
+                        <img src="assets/gallery/2.jpg" alt="Foto Galeri 2" loading="lazy">
+                    </a>
+                    <a href="assets/gallery/3.jpg" class="gallery-item">
+                        <img src="assets/gallery/3.jpg" alt="Foto Galeri 3" loading="lazy">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. VIDEO SECTION -->
+        <section id="video" class="section-padding bg-light">
+            <div class="container text-center">
+                <h2 class="section-title">Video Prewedding</h2>
+                <div class="video-responsive glass-card">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video Prewedding" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. DIGITAL GIFT SECTION -->
+        <section id="gift" class="section-padding">
+            <div class="container text-center">
+                <h2 class="section-title">Hadiah Digital</h2>
+                <p class="subtitle">Doa restu Anda merupakan karunia terindah bagi kami. Namun jika ingin memberi hadiah, Anda dapat menggunakan opsi berikut:</p>
+                <div class="gift-grid">
+                    <div class="bank-card glass-card">
+                        <img src="assets/images/bca.png" alt="Logo BCA" class="bank-logo">
+                        <p class="account-number" id="bca-num">1234567890</p>
+                        <p class="account-name">a.n Romeo Montague</p>
+                        <button class="btn-copy" onclick="copyText('bca-num')"><i data-lucide="copy"></i> Salin Rekening</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. RSVP SECTION -->
+        <section id="rsvp" class="section-padding bg-light">
+            <div class="container">
+                <h2 class="section-title">Konfirmasi Kehadiran</h2>
+                <form id="form-rsvp" class="rsvp-form glass-card">
+                    <div class="form-group">
+                        <label for="rsvp-name">Nama Lengkap</label>
+                        <input type="text" id="rsvp-name" required placeholder="Masukkan nama Anda">
+                    </div>
+                    <div class="form-group">
+                        <label for="rsvp-guests">Jumlah Tamu</label>
+                        <select id="rsvp-guests" required>
+                            <option value="1">1 Orang</option>
+                            <option value="2">2 Orang</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="rsvp-status">Status Kehadiran</label>
+                        <select id="rsvp-status" required>
+                            <option value="Hadir">Hadir</option>
+                            <option value="Tidak Hadir">Tidak Hadir</option>
+                            <option value="Ragu-ragu">Masih Ragu</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="rsvp-message">Pesan / Doa</label>
+                        <textarea id="rsvp-message" rows="4" placeholder="Tulis ucapan atau doa Anda..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary w-full">Kirim RSVP</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 13. UCAPAN & DOA SECTION -->
+        <section id="wishes" class="section-padding">
+            <div class="container">
+                <h2 class="section-title">Ucapan & Doa Restu</h2>
+                <div id="wishes-container" class="wishes-list">
+                    <!-- Data ucapan dari Firestore akan di-render di sini secara dinamis -->
+                    <div class="wish-card glass-card">
+                        <h4>Ahmad Firdaus</h4>
+                        <p class="wish-text">Selamat atas pernikahannya! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.</p>
+                        <small class="wish-date">10 Menit yang lalu</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 14. FOOTER -->
+        <footer id="footer" class="footer-section">
+            <div class="container text-center">
+                <h2>Romeo & Juliet</h2>
+                <p>Terima kasih atas doa & restu Anda</p>
+                <p class="credit">Made with ❤️ by L Firman Nawa</p>
+            </div>
+        </footer>
+
+        <!-- 15. FLOATING ELEMENTS -->
+        <!-- Floating Music Control -->
+        <button id="btn-music" class="floating-btn music-btn paused" aria-label="Play/Pause Music">
+            <i data-lucide="disc"></i>
+        </button>
+
+        <!-- Floating Bottom Navigation (Mobile First) -->
+        <nav class="bottom-nav glass-card" aria-label="Mobile Bottom Navigation">
+            <a href="#hero" class="nav-item active" aria-label="Home">
+                <i data-lucide="home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#story" class="nav-item" aria-label="Story">
+                <i data-lucide="book-open"></i>
+                <span>Story</span>
+            </a>
+            <a href="#event" class="nav-item" aria-label="Lokasi">
+                <i data-lucide="map-pin"></i>
+                <span>Lokasi</span>
+            </a>
+            <a href="#gift" class="nav-item" aria-label="Gift">
+                <i data-lucide="gift"></i>
+                <span>Gift</span>
+            </a>
+            <a href="#rsvp" class="nav-item" aria-label="RSVP">
+                <i data-lucide="message-square"></i>
+                <span>RSVP</span>
+            </a>
+        </nav>
+
+        <!-- Scroll To Top Button -->
+        <button id="btn-scroll-top" class="floating-btn scroll-top-btn" aria-label="Scroll to Top">
+            <i data-lucide="arrow-up"></i>
+        </button>
+
+    </div>
+
+    <!-- Script Lucide Icons Initialization -->
+    <script>
+        lucide.createIcons();
+    </script>
     <script src="js/main.js"></script>
 </body>
 </html>
